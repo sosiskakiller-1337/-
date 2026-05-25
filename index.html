@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventUP | Студенческие Мероприятия</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="page-wrapper">
+
+    <header class="header">
+        <div class="container header__container">
+            <div class="header__logo" onclick="navigateTo('home')">
+                <img src="логотип EventUP.png" alt="Логотип EventUP" class="header__logo-image">
+            </div>
+            <nav class="nav header__nav">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav__button nav__button--active">Афиша</button>
+                <button onclick="navigateTo('calendar')" id="nav-calendar" class="nav__button">Календарь</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        
+        <section id="home" class="page page--active">
+            <div class="page__header">
+                <h1 class="page__title">Куда сходить?</h1>
+                
+                <div class="filters page__filters" id="category-filters">
+                    <button onclick="filterEvents('Все')" class="filters__button filters__button--active">Все</button>
+                    <button onclick="filterEvents('IT')" class="filters__button">IT</button>
+                    <button onclick="filterEvents('Спорт')" class="filters__button">Спорт</button>
+                    <button onclick="filterEvents('Искусство')" class="filters__button">Искусство</button>
+                    <button onclick="filterEvents('Вечеринки')" class="filters__button">Вечеринки</button>
+                </div>
+            </div>
+
+            <div id="events-grid" class="events">
+            </div>
+        </section>
+
+        <section id="calendar" class="page">
+            <h1 class="page__title page__title--margin-bottom">Календарь событий</h1>
+            
+            <div class="calendar">
+                <div class="calendar__list" id="calendar-list">
+                </div>
+            </div>
+        </section>
+
+        <section id="details" class="page">
+            <button onclick="navigateTo('home')" class="page__back-button">
+                <svg class="page__back-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Назад к афише
+            </button>
+
+            <article class="event-details">
+                <div class="event-details__wrapper">
+                    <div id="detail-image" class="event-details__image"></div>
+                    
+                    <div class="event-details__content">
+                        <div class="event-details__category" id="detail-category"></div>
+                        <h2 class="event-details__title" id="detail-title"></h2>
+                        
+                        <div class="event-details__meta">
+                            <div class="event-details__meta-item">
+                                <svg class="event-details__meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <span id="detail-date"></span>
+                            </div>
+                            <div class="event-details__meta-item">
+                                <svg class="event-details__meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span id="detail-location"></span>
+                            </div>
+                        </div>
+                        
+                        <p class="event-details__description" id="detail-description"></p>
+
+                        <div class="registration event-details__registration">
+                            <h3 class="registration__title">Регистрация</h3>
+                            <form id="registration-form" class="form" onsubmit="handleRegistration(event)">
+                                <input type="hidden" id="form-event-id">
+                                <div class="form__row">
+                                    <div class="form__group">
+                                        <label class="form__label">Имя и Фамилия</label>
+                                        <input type="text" required class="form__input" placeholder="Иван Иванов">
+                                    </div>
+                                    <div class="form__group">
+                                        <label class="form__label">Группа / Курс</label>
+                                        <input type="text" required class="form__input" placeholder="ИВТ-21">
+                                    </div>
+                                </div>
+                                <div class="form__group form__group--full">
+                                    <label class="form__label">Email</label>
+                                    <input type="email" required class="form__input" placeholder="student@university.ru">
+                                </div>
+                                <button type="submit" class="form__submit-button">
+                                    Записаться
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <p class="footer__text">&copy; 2026 EventUP.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast">
+        <svg class="toast__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-message" class="toast__message"></span>
+    </div>
+</body>
+</html>
